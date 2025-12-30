@@ -1,24 +1,28 @@
 # SnakeNEAT
-AI learns to play Snake with NEAT in Python
+AI learns to play Snake with NEAT in Python.
 
-The game is made with this tutorial <a href ="https://www.youtube.com/watch?v=5tvER0MT14s&t=102s">video</a>.
+The game is based on this tutorial [video](https://www.youtube.com/watch?v=5tvER0MT14s&t=102s).
 
-# Youtube video
-I made a <a href ="https://youtu.be/ium0AketzD0">video</a> showing of the project.
+## Demo
+I modified this project referencing this [video](https://youtu.be/ium0AketzD0).
 
-# Usefull links
-<a href ="https://neat-python.readthedocs.io/en/latest/neat_overview.html#neat-overview-label
-">NEAT-Python Library</a>
+## How to Run
 
-<a href ="http://nn.cs.utexas.edu/downloads/papers/stanley.cec02.pdf
-">NEAT Algorithm</a>
+### Training (`snake.py`)
+The directory contains several `neat-checkpoint-xxx` files (training data).
+*   **Start from scratch:** Delete all `neat-checkpoint-xxx` files, then run `snake.py`.
+*   **Resume training:** Keep the `neat-checkpoint-xxx` files. Run `snake.py` to continue from the saved checkpoints.
 
-# Libraries used
-<a href ="https://neat-python.readthedocs.io/en/latest/neat_overview.html#neat-overview-label
-">NEAT-Python Library</a>
+### Testing (`play.py`)
+After training, run `play.py` to watch the AI play using the best model saved in `best.pickle`.
 
-<a href ="https://www.pygame.org/">Pygame</a>
+*   **Note:** The AI may sometimes trap itself. This is likely due to a lack of global vision in the current implementation.
 
-<a href ="https://docs.python.org/3/library/os.html">Os</a>
+## Useful Links
+*   NEAT-Python Library
+*   NEAT Algorithm
 
-
+## Libraries Used
+*   NEAT-Python
+*   Pygame
+*   OS
