@@ -19,8 +19,10 @@ After training, run `play.py` to watch the AI play using the best model saved in
 *   **Note:** The AI may sometimes trap itself. This is likely due to a lack of global vision in the current implementation.
 
 ## Useful Links
-*   NEAT-Python Library
-*   NEAT Algorithm
+*   <a href ="https://neat-python.readthedocs.io/en/latest/neat_overview.html#neat-overview-label
+">NEAT-Python Library</a>
+*   <a href ="http://nn.cs.utexas.edu/downloads/papers/stanley.cec02.pdf
+">NEAT Algorithm</a>
 
 ## Libraries Used
 *   NEAT-Python
