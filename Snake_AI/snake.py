@@ -3,6 +3,7 @@ import random
 import os
 import math
 import neat
+import pickle
 vec = pg.math.Vector2
 
 win_nets = {}
@@ -121,8 +122,8 @@ def randomSnack(rows, snake):
     positions = snake.body
  
     while True:
-        x = random.randrange(snake.offset.x, snake.offset.x+rows-1)
-        y = random.randrange(snake.offset.y, snake.offset.y+rows-1)
+        x = random.randrange(int(snake.offset.x), int(snake.offset.x+rows-1))
+        y = random.randrange(int(snake.offset.y), int(snake.offset.y+rows-1))
         if len(list(filter(lambda z:z.pos == (x,y), positions))) > 0:
             continue
         else:
@@ -188,17 +189,31 @@ def run(config_file):
                                 neat.DefaultSpeciesSet, neat.DefaultStagnation,
                                 config_file)
 
-    # Create the population, which is the top-level object for a NEAT run.
-    p = neat.Population(config)
+    # 檢查是否有存檔 (Checkpoints)
+    # 搜尋資料夾中所有以 neat-checkpoint- 開頭的檔案
+    checkpoint_files = [f for f in os.listdir('.') if f.startswith('neat-checkpoint-')]
+
+    if checkpoint_files:
+        # 找出數字最大的存檔 (最新的)
+        latest_checkpoint = max(checkpoint_files, key=lambda x: int(x.split('-')[-1]))
+        print(f"發現存檔，正在從 {latest_checkpoint} 恢復訓練...")
+        p = neat.Checkpointer.restore_checkpoint(latest_checkpoint)
+    else:
+        # 如果沒存檔，就建立新的族群
+        print("未發現存檔，從第 0 代開始訓練。")
+        p = neat.Population(config)
 
     # Add a stdout reporter to show progress in the terminal.
     p.add_reporter(neat.StdOutReporter(True))
     stats = neat.StatisticsReporter()
     p.add_reporter(stats)
-    # p.add_reporter(neat.Checkpointer(5))
+    p.add_reporter(neat.Checkpointer(5))
 
     # Run for up to x generations.
     winner = p.run(run_game, 100)
+
+    with open("best.pickle", "wb") as f:
+        pickle.dump(winner, f)
 
     # show final stats
     print('\nBest genome:\n{!s}'.format(winner))
